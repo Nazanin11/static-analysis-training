@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenCode vs OpenHands vs DeepSeek Harness: capability heatmap (v3)</title>
+<meta name="claude:search" content="Capability heatmap comparing the coding-agent harnesses OpenCode, OpenHands and DeepSeek Harness (dsh). Rows are tools and features grouped by area; each cell is built-in, optional/experimental, unverified, or not found in the docs. Filter by state or search by keyword.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef1f4;--sf:#fff;--ink:#16202a;--mu:#586776;--ln:#d5dce3;
+--ob:#cdeee2;--oi:#0a5843;--ot:#12906e;--pb:#fae4ad;--pi:#6b4700;--pt:#c58700;--nb:#e5e8ec;--ni:#64707c;--nt:#9aa5b0;--ub:#dfe4fb;--ui:#2b3787;--ut:#5967d4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--sf:#17212b;--ink:#e8eef4;--mu:#9fb0c0;--ln:#2b3947;--ob:#12463a;--oi:#9be6cc;--ot:#2cc79c;--pb:#4d3a0a;--pi:#f6d98a;--pt:#e0a512;--nb:#222d38;--ni:#92a0ad;--nt:#5d6b78;--ub:#262d57;--ui:#bcc6ff;--ut:#8191f2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161d;--sf:#17212b;--ink:#e8eef4;--mu:#9fb0c0;--ln:#2b3947;--ob:#12463a;--oi:#9be6cc;--ot:#2cc79c;--pb:#4d3a0a;--pi:#f6d98a;--pt:#e0a512;--nb:#222d38;--ni:#92a0ad;--nt:#5d6b78;--ub:#262d57;--ui:#bcc6ff;--ut:#8191f2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;line-height:1.55}
+.w{max-width:1180px;margin:0 auto;padding:26px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 6px;line-height:1.3}
+.lead{color:var(--mu);margin:0 0 18px;max-width:68ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.bar button,.bar input{font:inherit;font-size:.88rem;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:8px;padding:6px 12px}
+.bar button{cursor:pointer;display:flex;align-items:center;gap:8px}
+.bar button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px}
+.bar input{min-width:210px;flex:1;max-width:320px}
+.bar :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.d{width:12px;height:12px;border-radius:3px;display:inline-block}
+.d.o{background:var(--ot)}.d.p{background:var(--pt)}.d.n{background:var(--nt)}.d.u{background:var(--ut)}
+.sc{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:820px}
+th,td{padding:8px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--ln)}
+thead th{position:sticky;top:0;background:var(--sf);font-weight:700;z-index:2;border-bottom:2px solid var(--ink)}
+thead th small{display:block;font-weight:400;color:var(--mu);font-size:.76rem}
+tbody th{font-weight:600;width:19%;font-size:.9rem}
+tr.g th{background:var(--bg);color:var(--mu);font-size:.82rem;padding:7px 11px}
+td{width:27%;border-left:1px solid var(--ln);transition:opacity .15s}
+td .s{display:block;font-weight:600;font-size:.84rem}
+td .n{display:block;font-size:.8rem;margin-top:1px}
+td code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;opacity:.9;margin-top:2px;word-break:break-word}
+td.o{background:var(--ob);color:var(--oi)}td.p{background:var(--pb);color:var(--pi)}td.n{background:var(--nb);color:var(--ni)}td.u{background:var(--ub);color:var(--ui)}
+table[data-f="o"] td:not(.o),table[data-f="p"] td:not(.p),table[data-f="n"] td:not(.n),table[data-f="u"] td:not(.u){opacity:.2}
+tr.h{display:none}
+.nt{margin:20px 0 0;color:var(--mu);font-size:.86rem;max-width:80ch}.nt p{margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){td{transition:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>OpenCode, OpenHands and DeepSeek Harness side by side</h1>
+<p class="lead">Built-in tools and platform features of each harness, checked against local inspection and official documentation. Click a state to highlight it, or search for a tool or feature.</p>
+<div class="bar" role="group" aria-label="Filters">
+<button type="button" data-f="o" aria-pressed="false"><span class="d o"></span>Built-in</button>
+<button type="button" data-f="p" aria-pressed="false"><span class="d p"></span>Optional or experimental</button>
+<button type="button" data-f="u" aria-pressed="false"><span class="d u"></span>Unverified</button>
+<button type="button" data-f="n" aria-pressed="false"><span class="d n"></span>Not found in docs</button>
+<input id="q" type="search" placeholder="Search, e.g. MCP, sandbox, grep" aria-label="Search rows">
+</div>
+<div class="sc"><table id="t" data-f="">
+<thead><tr><th scope="col">Capability</th>
+<th scope="col">OpenCode<small>v2 docs, 2.5.1 inspected</small></th>
+<th scope="col">OpenHands<small>Agent Server 1.68.0 + Agent Canvas</small></th>
+<th scope="col">DeepSeek Harness<small>v0.2.2-rc.5, Standard preset</small></th></tr></thead>
+<tbody id="b"></tbody></table></div>
+<div class="nt">
+<p><b>Evidence order.</b> Local inspection of OpenCode 2.5.1, OpenHands Agent Server 1.68.0 and DeepSeek Harness 0.2.2-rc.5 comes first; official docs complete and cross-check it. Docs for newer versions are not assumed to apply to the inspected ones.</p>
+<p><b>Built-in</b> means present in the inspected build or its docs, not that it is active in every session. A catalog or plugin entry is not proof that the tool reaches the model at runtime.</p>
+<p><b>Unverified</b> means the evidence is incomplete or conflicting. <b>Not found</b> means it was not in the sources checked, not proof it does not exist.</p>
+<p>This page does not rank performance. The official docs publish no benchmark that is comparable across the three.</p>
+</div>
+</div>
+<script>
+var L={o:"Built-in",p:"Optional / experimental",u:"Unverified",n:"Not found"};
+var D=[
+["Files and code"],
+["Read files",["o","Text, images, PDF","read"],["o","Via file_editor; profile-selectable, runtime-dependent","file_editor"],["o","","read, read_image"]],
+["Find files, search contents",["o","","glob, grep"],["o","Profile-selectable","glob, grep"],["o","","glob, grep"]],
+["Edit and write files",["o","patch only for GPT models","edit, write, patch"],["o","Catalog entry; active only if the profile selects it","file_editor"],["o","","edit, write"]],
+["Alternative file tools",["n","",""],["p","Alternative agent preset only","read_file, write_file, edit, list_directory"],["p","apply_patch is off in current Standard (applyPatch: false); str_replace_editor is a separate plugin","apply_patch, str_replace_editor"]],
+["Auto-format after write",["o","Runs configured formatter",""],["n","",""],["n","",""]],
+["Shell commands",["o","Background mode","shell"],["o","","terminal"],["o","Linux: bash enabled, PowerShell disabled","bash, pwsh"]],
+["Background jobs",["o","Background flag on shell",""],["n","",""],["o","","job_list, job_output, job_kill"]],
+["Persistent terminals",["n","",""],["n","",""],["p","Opt-in plugin, not in default Standard","terminal_open, _read, _send, _list, _close, _signal"]],
+["Code intelligence (LSP)",["u","In V1 docs; not on V2 tools page","lsp"],["n","",""],["u","In catalog; not verified for 0.2.2-rc.5","lsp"]],
+["Office documents",["n","",""],["n","",""],["p","tool-office is in Standard; model tools appear after the Office skill loads and need Office Kit","office_convert, office_recalculate, office_render"]],
+["Present deliverables",["n","",""],["p","Project artifacts (Projects)","write_artifact, read_artifact, list_artifacts"],["o","","present"]],
+["Working-directory context",["n","",""],["n","",""],["o","","working_directory"]],
+["Web and browser"],
+["Web fetch and search",["o","Search depends on provider config","webfetch, websearch"],["p","No native web tool in catalog; via browser or MCP",""],["u","Plugin defines both; agent-reported list showed web_fetch but not web_search","web_fetch, web_search"]],
+["Browser automation",["p","Desktop app only","browser namespace"],["p","In catalog and selectable; observed usable=false","browser_tool_set"],["p","Experimental plugin","stagehand_*"]],
+["Agents and orchestration"],
+["Sub-agents",["o","Always background, depth 1","subagent"],["o","Profile-selectable","task_tool_set, task"],["o","","subagent, subagent_fork"]],
+["Built-in agent roles",["o","Visible: Build, Plan, General, Explore. Hidden: Compaction, Title, Summary. Scout is in current online docs; Unverified for 2.5.1",""],["o","general-purpose, code-explorer, bash-runner",""],["n","Presets (standard, ptc, minimal, cordis) are configurations, not agent roles",""]],
+["Configuration bundles",["o","Custom agents in config",""],["o","Agent Profiles",""],["o","Presets: standard, ptc, minimal, cordis; custom presets",""]],
+["Agent control",["p","Continue a child via sessionID",""],["p","Projects (experimental)","list_workers, read_worker, message_worker"],["o","interrupt_agent: Unverified for 0.2.2-rc.5","list_agents, send_message, wait_agent"]],
+["Projects and shared state",["n","",""],["p","Experimental coordinator and workers","start_child_conversation, read_project_memory, update_project_memory"],["p","Team task board","team_task_create, _get, _list, _update"]],
+["Tool execution model",["o","Direct tools, or Code Mode when enabled",""],["o","Direct tool calls",""],["o","Native executor active in Standard; PTC executor off",""]],
+["Code-driven tool calling",["o","Code Mode runs JavaScript; a different mechanism from PTC","execute"],["n","",""],["p","PTC executor, off in Standard; run_code is PTC-only","run_code"]],
+["Workflow orchestration",["n","",""],["p","Specialized agent configuration","workflow_tool_set, workflow"],["o","workflow runs a JavaScript script; workflow-ptc and ralph are variants, Unverified for Standard","workflow"]],
+["Planning mode",["o","Plan agent",""],["o","Writes only PLAN.md","planning_file_editor"],["o","Plan review and approval","exit_plan_mode"]],
+["Task list and goals",["p","Experimental, off by default","todowrite"],["o","","task_tracker"],["o","Plus long-running goals","todo_write, create_goal, get_goal, update_goal"]],
+["Ask the user",["o","","question"],["o","Decision cards are experimental","ask_user"],["o","","ask_user_question"]],
+["Request secrets",["p","Opt-in feature","request_secret"],["o","System-provided; observed in request","request_secret"],["n","",""]],
+["ACP client (external agents)",["n","",""],["o","Agent Canvas runs ACP agents: Claude Code, Codex, Gemini CLI, Pi, OpenCode",""],["u","subagent_oar delegates to an external runtime; ACP not confirmed","subagent_oar"]],
+["ACP server (editor integration)",["o","opencode acp: Zed, JetBrains, Neovim (V1 docs)",""],["n","",""],["n","",""]],
+["Extensibility"],
+["Skills",["o","","skill"],["o","Keyword, path, org skills",""],["o","","skill"]],
+["MCP server support",["o","Separate from native tools",""],["o","STDIO, SSE, Streamable HTTP; per-profile",""],["o","MCP client plugin",""]],
+["MCP tool invocation",["o","Via Code Mode namespace, or directly when Code Mode is off",""],["o","Profile-scoped tools",""],["u","Resource tools confirmed; tool-call path not checked","list_mcp_resources, list_mcp_resource_templates, read_mcp_resource"]],
+["Tool exposure controls",["o","Per-tool codemode flag; direct-only is not always visible; permissions and model policy also filter",""],["o","user_selectable vs usable flags",""],["o","Preset composition, plugin enablement, execution policy",""]],
+["Plugins",["o","Add tools, hooks, auth",""],["o","Skills, hooks, MCP, agents, commands",""],["o","Everything is a plugin","plugin_manager"]],
+["Lifecycle hooks",["o","25+ events via plugins",""],["o","Pre/post tool use, start/end, finish",""],["o","Plugin hooks and events",""]],
+["Custom tools",["o","Plugin tool()",""],["o","SDK Action/Observation/Executor",""],["o","Plugin tools",""]],
+["Custom commands",["o","Slash commands",""],["o","Via plugins",""],["u","Slash commands reported by third-party guides",""]],
+["Persistent instructions",["o","AGENTS.md, instructions list",""],["o","Repo instructions, path rules",""],["u","AGENTS.md reported by third-party guides",""]],
+["Marketplace",["n","",""],["p","Experimental",""],["p","tool-plugin-market is disabled in inspected Standard","plugin_market"]],
+["Context and memory"],
+["Context compaction",["o","Hidden compaction agent",""],["o","Context Condenser",""],["o","compaction + tool-result pruner",""]],
+["Persistent memory",["p","AGENTS.md only, not agent-written",""],["o","User and project memory","read_project_memory, update_project_memory"],["n","",""]],
+["Session management",["o","Sessions; rename and move","opencode.session"],["o","Save and restore",""],["o","Append-only log: resume, fork, replay",""]],
+["Search past sessions",["n","",""],["p","Experimental","find_conversations, read_conversation"],["p","Optional plugin","session_search, session_trace"]],
+["Models"],
+["Cloud providers",["o","75+ providers",""],["o","Via LiteLLM",""],["o","DeepSeek, Anthropic, OpenAI, Bedrock, Azure, Gemini",""]],
+["Local models",["o","Custom provider + baseURL",""],["o","Documented: Ollama, LM Studio, vLLM, SGLang",""],["o","Custom provider; OpenAI-compatible",""]],
+["Per-agent models and routing",["o","Model per agent",""],["o","LLM Profiles, Model Router","switch_llm, route_task_to_model"],["o","Sub-agent model routes","list_subagent_models"]],
+["Second-opinion model",["n","",""],["p","Feature-dependent","ask_oracle"],["n","",""]],
+["Safety and execution"],
+["Permission model",["o","allow / ask / deny per tool, path, command",""],["o","Confirm all, none, or risky",""],["o","Sandbox mode x approval policy presets",""]],
+["Risk analysis",["n","",""],["o","Security analyzer",""],["u","Auto Authorization Review reported by third-party guides",""]],
+["Sandbox",["n","Shell has host user authority",""],["o","Docker, Kubernetes, cloud sandbox",""],["o","read-only, workspace-write, full access; confines writes only",""]],
+["Output critic",["n","",""],["o","Critic",""],["n","",""]],
+["Automation and workflow"],
+["Scheduled tasks",["n","",""],["o","Automation Server, separate from agent",""],["o","","schedule_create, _edit, _list, _view"]],
+["Event and webhook triggers",["p","GitHub / GitLab integrations",""],["o","Webhooks, integrations",""],["n","",""]],
+["Git worktrees",["o","Worktree utilities",""],["n","",""],["p","Experimental","create_worktree"]],
+["Interfaces and deployment"],
+["Web UI",["o","",""],["o","Agent Canvas",""],["o","",""]],
+["Terminal UI (TUI)",["o","",""],["u","OpenHands CLI exists; not covered in sources checked",""],["u","Not confirmed for 0.2.2-rc.5",""]],
+["Desktop app",["o","",""],["o","Agent Canvas desktop",""],["u","Not confirmed for 0.2.2-rc.5",""]],
+["Headless / API",["o","Server mode, SDK",""],["o","Agent Server API, SDK",""],["o","Headless execution",""]],
+["Deployment targets",["o","Local, remote server",""],["o","Local, Docker, VM, Modal, Kubernetes, Cloud, Enterprise",""],["u","Remote access reported by third-party guides",""]],
+["Media generation",["p","Experimental","generate_image, generate_video"],["n","",""],["n","",""]],
+["Experimental UX",["n","",""],["p","Reactions, message edits, mentions","react, unreact, edit_message"],["u","Voice input and change requests seen in UI; unverified",""]],
+["Client and system layers"],
+["Canvas / client UI tools",["n","",""],["p","Client layer, separate from agent tools","canvas_ui, canvas_ui_control"],["n","",""]],
+["System-provided tools",["n","",""],["o","Added by the server at request time","finish, request_secret, launch_child_conversation"],["n","",""]],
+["Specialized / preset-specific tools",["u","Exported in 2.5.1 source; cancel is direct-only, classify is Code Mode eligible; neither is on the tools page","cancel, classify"],["n","",""],["p","Cordis preset tools; load_workspace_dependencies is optional, not in Standard; propose_action Unverified","cordis_inspect_list, cordis_inspect_query, load_workspace_dependencies"]]
+];
+var b=document.getElementById("b"),h="";
+D.forEach(function(r){
+ if(r.length===1){h+='<tr class="g"><th colspan="4" scope="colgroup">'+r[0]+'</th></tr>';return}
+ h+='<tr><th scope="row">'+r[0]+'</th>';
+ for(var i=1;i<4;i++){var c=r[i];h+='<td class="'+c[0]+'"><span class="s">'+L[c[0]]+'</span>'+(c[1]?'<span class="n">'+c[1]+'</span>':'')+(c[2]?'<code>'+c[2]+'</code>':'')+'</td>'}
+ h+='</tr>'});
+b.innerHTML=h;
+var t=document.getElementById("t"),bs=document.querySelectorAll(".bar button");
+bs.forEach(function(x){x.addEventListener("click",function(){var on=x.getAttribute("aria-pressed")==="true";bs.forEach(function(y){y.setAttribute("aria-pressed","false")});
+ if(on){t.setAttribute("data-f","")}else{x.setAttribute("aria-pressed","true");t.setAttribute("data-f",x.getAttribute("data-f"))}})});
+document.getElementById("q").addEventListener("input",function(e){var v=e.target.value.toLowerCase().trim();
+ b.querySelectorAll("tr:not(.g)").forEach(function(r){r.classList.toggle("h",v!==""&&r.textContent.toLowerCase().indexOf(v)<0)});
+ b.querySelectorAll("tr.g").forEach(function(g){var n=g.nextElementSibling,s=true;while(n&&!n.classList.contains("g")){if(!n.classList.contains("h"))s=false;n=n.nextElementSibling}g.classList.toggle("h",v!==""&&s)})});
+</script>
+</body>
+</html>
